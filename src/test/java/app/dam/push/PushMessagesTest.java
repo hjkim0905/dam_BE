@@ -23,6 +23,13 @@ class PushMessagesTest {
     }
 
     @Test
+    void 방이_없으면_혼자_담는_문구로_보낸다() {
+        assertThat(PushMessages.body(PushMessages.Kind.DAILY, "ko", null)).isEqualTo("오늘 하루는 무슨 색이었나요? 🎨 한 장으로 담아 봐요!");
+        assertThat(PushMessages.body(PushMessages.Kind.DAILY, "en", null)).doesNotContain("partner");
+        assertThat(PushMessages.body(PushMessages.Kind.DAILY, "ja", null)).doesNotContain("相手");
+    }
+
+    @Test
     void 영문_이름은_받침이_없는_것으로_본다() {
         assertThat(PushMessages.body(PushMessages.Kind.PARTNER, "ko", "Ann")).startsWith("Ann가 ");
     }

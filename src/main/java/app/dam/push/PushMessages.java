@@ -21,8 +21,8 @@ final class PushMessages {
     static String body(Kind kind, String lang, String partnerName) {
         boolean named = partnerName != null && !partnerName.isBlank();
         return switch (lang) {
-            case "ja" -> japanese(kind, named ? partnerName + "さん" : "相手");
-            case "en" -> english(kind, named ? partnerName : "Your partner");
+            case "ja" -> japanese(kind, named ? partnerName + "さん" : null);
+            case "en" -> english(kind, named ? partnerName : null);
             default -> korean(kind, named ? partnerName : null);
         };
     }
@@ -40,17 +40,21 @@ final class PushMessages {
 
     private static String english(Kind kind, String name) {
         return switch (kind) {
-            case DAILY -> "What color was your day? 🎨 Keep one each with " + name + "!";
-            case DAILY_PARTNER_KEPT -> name + " already kept today 👀 Your turn!";
-            case PARTNER -> name + " just kept today 💌 Come see the color!";
+            case DAILY -> name == null
+                    ? "What color was your day? 🎨 Keep it in one photo!"
+                    : "What color was your day? 🎨 Keep one each with " + name + "!";
+            case DAILY_PARTNER_KEPT -> (name == null ? "Your partner" : name) + " already kept today 👀 Your turn!";
+            case PARTNER -> (name == null ? "Your partner" : name) + " just kept today 💌 Come see the color!";
         };
     }
 
     private static String japanese(Kind kind, String name) {
         return switch (kind) {
-            case DAILY -> "今日はどんな色の一日でしたか？🎨 " + name + "と一枚ずつ残そう！";
-            case DAILY_PARTNER_KEPT -> name + "はもう今日を残しました👀 次はあなたの番！";
-            case PARTNER -> name + "が今日を残しました💌 どんな色か見に行こう！";
+            case DAILY -> name == null
+                    ? "今日はどんな色の一日でしたか？🎨 一枚で残そう！"
+                    : "今日はどんな色の一日でしたか？🎨 " + name + "と一枚ずつ残そう！";
+            case DAILY_PARTNER_KEPT -> (name == null ? "相手" : name) + "はもう今日を残しました👀 次はあなたの番！";
+            case PARTNER -> (name == null ? "相手" : name) + "が今日を残しました💌 どんな色か見に行こう！";
         };
     }
 
