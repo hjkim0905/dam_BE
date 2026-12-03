@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,13 +24,15 @@ public class EntryService {
     private final UserRepository users;
     private final RoomService rooms;
     private final PhotoStorage photos;
+    private final ApplicationEventPublisher events;
 
     EntryService(EntryRepository entries, UserRepository users,
-                 RoomService rooms, PhotoStorage photos) {
+                 RoomService rooms, PhotoStorage photos, ApplicationEventPublisher events) {
         this.entries = entries;
         this.users = users;
         this.rooms = rooms;
         this.photos = photos;
+        this.events = events;
     }
 
     /**
@@ -52,9 +55,13 @@ public class EntryService {
                     }
                     return existing;
                 })
-                .orElseGet(() -> entries.save(Entry.keep(
-                        userId, roomId, request.date(),
-                        request.color(), request.photoKey(), request.memo())));
+                .orElseGet(() -> {
+                    // 고쳐 담은 것은 알리지 않는다. 상대에게는 같은 하루를 두 번 알리는 셈이다.
+                    events.publishEvent(new EntryKept(userId, request.date(), zone));
+                    return entries.save(Entry.keep(
+                            userId, roomId, request.date(),
+                            request.color(), request.photoKey(), request.memo()));
+                });
 
         return present(entry, users.findById(userId).orElseThrow());
     }

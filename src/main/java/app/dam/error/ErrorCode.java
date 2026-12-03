@@ -24,6 +24,7 @@ public enum ErrorCode {
     APPLE_TOKEN_INVALID(HttpStatus.UNAUTHORIZED, "애플 로그인을 확인하지 못했어요"),
     APPLE_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "애플 로그인이 아직 준비되지 않았어요"),
     STORAGE_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "사진 저장소가 아직 준비되지 않았어요"),
+    PUSH_NOT_REGISTERED(HttpStatus.CONFLICT, "알림을 먼저 허용해 주세요"),
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "요청을 이해하지 못했어요");
 
     private final HttpStatus status;
