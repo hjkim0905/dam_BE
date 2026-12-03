@@ -59,6 +59,12 @@ dam:
     upload-ttl: 5m
     read-ttl: 6d
     max-bytes: 10485760
+  push:
+    # 두 알림은 따로 켠다. 한꺼번에 켜면 어느 쪽이 효과를 냈는지 갈라 볼 수 없다.
+    daily-enabled: ${PUSH_DAILY_ENABLED:false}
+    partner-enabled: ${PUSH_PARTNER_ENABLED:false}
+    default-time: ${PUSH_DEFAULT_TIME:21:00}
+    access-token: ${EXPO_ACCESS_TOKEN:}
 
 ---
 spring:

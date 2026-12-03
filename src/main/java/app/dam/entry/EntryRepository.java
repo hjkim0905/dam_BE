@@ -14,6 +14,8 @@ public interface EntryRepository extends JpaRepository<Entry, Long> {
 
     Optional<Entry> findByUserIdAndEntryDate(Long userId, LocalDate entryDate);
 
+    boolean existsByUserIdAndEntryDate(Long userId, LocalDate entryDate);
+
     List<Entry> findByUserIdAndEntryDateBetweenOrderByEntryDateAsc(
             Long userId, LocalDate from, LocalDate to);
 
